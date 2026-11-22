@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ammar Abdulhafez — ledger mark -->
+  <rect width="64" height="64" fill="#FAF8F4"/>
+  <rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#1C1917" stroke-width="3"/>
+  <!-- A -->
+  <path d="M19 47 L32 17 L45 47" fill="none" stroke="#1C1917" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M24.5 37 L39.5 37" stroke="#1C1917" stroke-width="5" stroke-linecap="square"/>
+  <!-- accent -->
+  <rect x="45" y="45" width="7" height="7" fill="#C2481D"/>
+</svg>

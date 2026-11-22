@@ -1,0 +1,1322 @@
+     1→/* ==========================================================================
+     2→   AMMAR ABDULHAFEZ — PORTFOLIO
+     3→   Design direction: "The Ledger" — editorial / technical journal
+     4→   Static site · HTML + CSS + JS · no frameworks
+     5→
+     6→   Contents
+     7→   01 · Fonts
+     8→   02 · Design tokens
+     9→   03 · Reset & base
+    10→   04 · Utilities
+    11→   05 · Links, buttons, focus
+    12→   06 · Header & navigation
+    13→   07 · Hero
+    14→   08 · Section headers
+    15→   09 · Plates (project showcases)
+    16→   10 · Figures & browser frames
+    17→   11 · About & workflow
+    18→   12 · Contact
+    19→   13 · Footer
+    20→   14 · Motion (page-load intro + reveal on scroll)
+    21→   15 · Print
+    22→   ========================================================================== */
+    23→
+    24→
+    25→/* ==========================================================================
+    26→   01 · FONTS — self-hosted, OFL-licensed
+    27→   ========================================================================== */
+    28→
+    29→@font-face {
+    30→  font-family: "Schibsted Grotesk";
+    31→  src: url("/assets/fonts/schibsted-grotesk-var.woff2") format("woff2");
+    32→  font-weight: 400 900;
+    33→  font-style: normal;
+    34→  font-display: swap;
+    35→}
+    36→
+    37→@font-face {
+    38→  font-family: "Newsreader";
+    39→  src: url("/assets/fonts/newsreader-400.woff2") format("woff2");
+    40→  font-weight: 400;
+    41→  font-style: normal;
+    42→  font-optical-sizing: auto;
+    43→  font-display: swap;
+    44→}
+    45→
+    46→@font-face {
+    47→  font-family: "Newsreader";
+    48→  src: url("/assets/fonts/newsreader-400-italic.woff2") format("woff2");
+    49→  font-weight: 400;
+    50→  font-style: italic;
+    51→  font-optical-sizing: auto;
+    52→  font-display: swap;
+    53→}
+    54→
+    55→@font-face {
+    56→  font-family: "JetBrains Mono";
+    57→  src: url("/assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+    58→  font-weight: 400 800;
+    59→  font-style: normal;
+    60→  font-display: swap;
+    61→}
+    62→
+    63→
+    64→/* ==========================================================================
+    65→   02 · DESIGN TOKENS
+    66→   ========================================================================== */
+    67→
+    68→:root {
+    69→  /* palette */
+    70→  --paper: #FAF8F4;          /* page background            */
+    71→  --paper-raised: #FFFDF9;   /* browser-frame bars         */
+    72→  --ink: #1C1917;            /* primary text               */
+    73→  --ink-soft: #57534E;       /* secondary text             */
+    74→  --line: #E7E2D9;           /* hairlines & borders        */
+    75→  --accent: #C2481D;         /* terracotta — use sparingly */
+    76→
+    77→  /* type */
+    78→  --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    79→  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    80→  --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    81→
+    82→  /* layout */
+    83→  --container: 72.5rem;      /* 1160px                     */
+    84→  --gutter: clamp(1.25rem, 5vw, 3rem);
+    85→  --header-h: 4rem;
+    86→
+    87→  /* rhythm */
+    88→  --space-section: clamp(3.5rem, 7vw, 5.5rem);
+    89→  --space-plate: clamp(3.5rem, 7vw, 5.5rem);
+    90→
+    91→  /* motion */
+    92→  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    93→}
+    94→
+    95→
+    96→/* ==========================================================================
+    97→   03 · RESET & BASE
+    98→   ========================================================================== */
+    99→
+   100→*,
+   101→*::before,
+   102→*::after {
+   103→  box-sizing: border-box;
+   104→}
+   105→
+   106→* {
+   107→  margin: 0;
+   108→}
+   109→
+   110→html {
+   111→  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+   112→  -webkit-text-size-adjust: 100%;
+   113→}
+   114→
+   115→@media (prefers-reduced-motion: no-preference) {
+   116→  html {
+   117→    scroll-behavior: smooth;
+   118→  }
+   119→}
+   120→
+   121→body {
+   122→  min-height: 100vh;
+   123→  min-height: 100svh;        /* sticky footer */
+   124→  display: flex;
+   125→  flex-direction: column;
+   126→
+   127→  background: var(--paper);
+   128→  color: var(--ink);
+   129→  font-family: var(--sans);
+   130→  font-size: 1.0625rem;
+   131→  font-weight: 400;
+   132→  line-height: 1.65;
+   133→  -webkit-font-smoothing: antialiased;
+   134→  text-rendering: optimizeLegibility;
+   135→}
+   136→
+   137→main {
+   138→  flex: 1;                   /* pushes footer down on short pages */
+   139→}
+   140→
+   141→img {
+   142→  display: block;
+   143→  max-width: 100%;
+   144→  height: auto;
+   145→}
+   146→
+   147→ul,
+   148→ol {
+   149→  padding: 0;
+   150→  list-style: none;
+   151→}
+   152→
+   153→dl,
+   154→dd,
+   155→dt,
+   156→figure,
+   157→figcaption,
+   158→p {
+   159→  margin: 0;
+   160→}
+   161→
+   162→h1,
+   163→h2,
+   164→h3,
+   165→h4 {
+   166→  font-weight: 500;
+   167→  line-height: 1.15;
+   168→  text-wrap: balance;
+   169→}
+   170→
+   171→button {
+   172→  font: inherit;
+   173→  color: inherit;
+   174→  background: none;
+   175→  border: 0;
+   176→  cursor: pointer;
+   177→}
+   178→
+   179→
+   180→/* ==========================================================================
+   181→   04 · UTILITIES
+   182→   ========================================================================== */
+   183→
+   184→.container {
+   185→  width: min(100% - (var(--gutter) * 2), var(--container));
+   186→  margin-inline: auto;
+   187→}
+   188→
+   189→.visually-hidden {
+   190→  position: absolute;
+   191→  width: 1px;
+   192→  height: 1px;
+   193→  padding: 0;
+   194→  margin: -1px;
+   195→  overflow: hidden;
+   196→  clip: rect(0 0 0 0);
+   197→  white-space: nowrap;
+   198→  border: 0;
+   199→}
+   200→
+   201→.skip-link {
+   202→  position: absolute;
+   203→  top: 0.5rem;
+   204→  left: 0.5rem;
+   205→  z-index: 100;
+   206→  padding: 0.7rem 1.1rem;
+   207→  background: var(--paper);
+   208→  border: 1px solid var(--ink);
+   209→  font-family: var(--mono);
+   210→  font-size: 0.6875rem;
+   211→  font-weight: 500;
+   212→  letter-spacing: 0.12em;
+   213→  text-transform: uppercase;
+   214→  text-decoration: none;
+   215→  color: var(--ink);
+   216→  transform: translateY(-300%);
+   217→}
+   218→
+   219→.skip-link:focus {
+   220→  transform: none;
+   221→}
+   222→
+   223→.status-dot {
+   224→  display: inline-block;
+   225→  width: 7px;
+   226→  height: 7px;
+   227→  margin-right: 0.6rem;
+   228→  background: var(--accent);
+   229→  border-radius: 50%;
+   230→  vertical-align: 1px;
+   231→}
+   232→
+   233→/* editorial serif body copy */
+   234→.serif {
+   235→  font-family: var(--serif);
+   236→  font-size: 1.125rem;
+   237→  line-height: 1.75;
+   238→  max-width: 62ch;
+   239→}
+   240→
+   241→.serif + .serif {
+   242→  margin-top: 1.1rem;
+   243→}
+   244→
+   245→/* terracotta full stop / question mark */
+   246→.dot {
+   247→  color: var(--accent);
+   248→}
+   249→
+   250→
+   251→/* ==========================================================================
+   252→   05 · LINKS, BUTTONS, FOCUS
+   253→   ========================================================================== */
+   254→
+   255→a {
+   256→  color: inherit;
+   257→}
+   258→
+   259→.content-link {
+   260→  text-decoration: underline;
+   261→  text-decoration-color: var(--line);
+   262→  text-decoration-thickness: 1px;
+   263→  text-underline-offset: 3px;
+   264→  transition: color 0.15s var(--ease), text-decoration-color 0.15s var(--ease);
+   265→}
+   266→
+   267→.content-link:hover {
+   268→  color: var(--accent);
+   269→  text-decoration-color: var(--accent);
+   270→}
+   271→
+   272→.btn {
+   273→  display: inline-flex;
+   274→  align-items: center;
+   275→  gap: 0.55rem;
+   276→  padding: 0.9rem 1.35rem;
+   277→  border: 1px solid var(--ink);
+   278→  font-family: var(--mono);
+   279→  font-size: 0.6875rem;
+   280→  font-weight: 500;
+   281→  letter-spacing: 0.12em;
+   282→  text-transform: uppercase;
+   283→  text-decoration: none;
+   284→  line-height: 1;
+   285→  transition: background-color 0.15s var(--ease),
+   286→              color 0.15s var(--ease),
+   287→              border-color 0.15s var(--ease);
+   288→}
+   289→
+   290→.btn:hover {
+   291→  background: var(--ink);
+   292→  color: var(--paper);
+   293→}
+   294→
+   295→.btn-solid {
+   296→  background: var(--ink);
+   297→  color: var(--paper);
+   298→}
+   299→
+   300→.btn-solid:hover {
+   301→  background: var(--accent);
+   302→  border-color: var(--accent);
+   303→  color: var(--paper);
+   304→}
+   305→
+   306→a:focus-visible,
+   307→button:focus-visible,
+   308→summary:focus-visible {
+   309→  outline: 2px solid var(--accent);
+   310→  outline-offset: 3px;
+   311→}
+   312→
+   313→::selection {
+   314→  background: var(--accent);
+   315→  color: var(--paper);
+   316→}
+   317→
+   318→
+   319→/* ==========================================================================
+   320→   06 · HEADER & NAVIGATION
+   321→   ========================================================================== */
+   322→
+   323→.site-header {
+   324→  position: sticky;
+   325→  top: 0;
+   326→  z-index: 50;
+   327→  background: var(--paper);
+   328→  border-bottom: 1px solid var(--line);
+   329→}
+   330→
+   331→.header-inner {
+   332→  display: flex;
+   333→  align-items: center;
+   334→  justify-content: space-between;
+   335→  flex-wrap: wrap;
+   336→  gap: 0.75rem 1.5rem;
+   337→  min-height: var(--header-h);
+   338→}
+   339→
+   340→.wordmark {
+   341→  font-family: var(--mono);
+   342→  font-size: 0.8125rem;
+   343→  font-weight: 500;
+   344→  letter-spacing: 0.08em;
+   345→  text-transform: uppercase;
+   346→  text-decoration: none;
+   347→  padding-block: 0.35rem;
+   348→}
+   349→
+   350→.wordmark:hover {
+   351→  color: var(--accent);
+   352→}
+   353→
+   354→.site-nav {
+   355→  display: flex;
+   356→  align-items: center;
+   357→}
+   358→
+   359→/* — menu toggle (mobile, JS available) — */
+   360→.menu-toggle {
+   361→  display: none;
+   362→  align-items: center;
+   363→  gap: 0.6rem;
+   364→  padding: 0.65rem 0.9rem;
+   365→  font-family: var(--mono);
+   366→  font-size: 0.6875rem;
+   367→  font-weight: 500;
+   368→  letter-spacing: 0.12em;
+   369→  text-transform: uppercase;
+   370→  border: 1px solid var(--line);
+   371→  min-height: 44px;
+   372→}
+   373→
+   374→.menu-toggle-icon {
+   375→  font-size: 0.875rem;
+   376→  line-height: 1;
+   377→  transition: transform 0.2s var(--ease);
+   378→}
+   379→
+   380→.menu-toggle[aria-expanded="true"] .menu-toggle-icon {
+   381→  transform: rotate(45deg);
+   382→}
+   383→
+   384→.nav-links {
+   385→  display: flex;
+   386→  align-items: center;
+   387→  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+   388→}
+   389→
+   390→.nav-link {
+   391→  display: inline-flex;
+   392→  align-items: baseline;
+   393→  gap: 0.5rem;
+   394→  padding-block: 0.45rem;
+   395→  font-family: var(--mono);
+   396→  font-size: 0.6875rem;
+   397→  font-weight: 500;
+   398→  letter-spacing: 0.12em;
+   399→  text-transform: uppercase;
+   400→  text-decoration: none;
+   401→  transition: color 0.15s var(--ease);
+   402→}
+   403→
+   404→.nav-num {
+   405→  color: var(--ink-soft);
+   406→  font-size: 0.625rem;
+   407→  transition: color 0.15s var(--ease);
+   408→}
+   409→
+   410→.nav-link:hover,
+   411→.nav-link:hover .nav-num,
+   412→.nav-link[aria-current="true"],
+   413→.nav-link[aria-current="true"] .nav-num {
+   414→  color: var(--accent);
+   415→}
+   416→
+   417→.nav-status {
+   418→  display: flex;
+   419→  align-items: center;
+   420→  margin-left: 1.75rem;
+   421→  padding-left: 1.75rem;
+   422→  border-left: 1px solid var(--line);
+   423→  font-family: var(--mono);
+   424→  font-size: 0.625rem;
+   425→  font-weight: 500;
+   426→  letter-spacing: 0.12em;
+   427→  text-transform: uppercase;
+   428→  color: var(--ink-soft);
+   429→  white-space: nowrap;
+   430→}
+   431→
+   432→/* — desktop layout: panel contents flow inline — */
+   433→@media (min-width: 880px) {
+   434→  .menu-toggle {
+   435→    display: none;
+   436→  }
+   437→
+   438→  .menu-panel {
+   439→    display: contents;
+   440→  }
+   441→}
+   442→
+   443→/* — mobile layout — */
+   444→@media (max-width: 879.98px) {
+   445→  /* panel resolves against the sticky header, so it can span it fully */
+   446→  .site-nav {
+   447→    position: static;
+   448→  }
+   449→
+   450→  /* JS available: panel is a full-bleed drawer under the header,
+   451→     hidden until opened */
+   452→  .js .menu-toggle {
+   453→    display: inline-flex;
+   454→  }
+   455→
+   456→  .js .menu-panel {
+   457→    display: none;
+   458→    position: absolute;
+   459→    top: 100%;
+   460→    left: 0;
+   461→    right: 0;
+   462→    padding: 0.5rem var(--gutter) 1.4rem;
+   463→    background: var(--paper);
+   464→    border-bottom: 1px solid var(--line);
+   465→    box-shadow: 0 20px 30px -26px rgba(28, 25, 23, 0.4);
+   466→  }
+   467→
+   468→  .js .menu-panel.is-open {
+   469→    display: block;
+   470→    animation: panel-in 0.18s var(--ease);
+   471→  }
+   472→
+   473→  .menu-panel .nav-links {
+   474→    flex-direction: column;
+   475→    align-items: flex-start;
+   476→    gap: 0;
+   477→  }
+   478→
+   479→  .menu-panel .nav-link {
+   480→    padding: 0.85rem 0;
+   481→    font-size: 0.75rem;
+   482→    min-height: 44px;
+   483→    align-items: center;
+   484→    width: 100%;
+   485→  }
+   486→
+   487→  .menu-panel .nav-link + .nav-link {
+   488→    border-top: 1px solid var(--line);
+   489→    width: 100%;
+   490→  }
+   491→
+   492→  .menu-panel .nav-status {
+   493→    margin: 1.1rem 0 0;
+   494→    padding: 1rem 0 0;
+   495→    border-left: 0;
+   496→    border-top: 1px solid var(--line);
+   497→    white-space: normal;
+   498→  }
+   499→
+   500→  /* no JavaScript: toggle hidden, links shown inline under the wordmark */
+   501→  .no-js .menu-toggle {
+   502→    display: none;
+   503→  }
+   504→
+   505→  .no-js .site-nav {
+   506→    flex-basis: 100%;
+   507→  }
+   508→
+   509→  .no-js .menu-panel {
+   510→    display: block;
+   511→  }
+   512→
+   513→  .no-js .menu-panel .nav-links {
+   514→    flex-direction: row;
+   515→    flex-wrap: wrap;
+   516→    gap: 1.1rem;
+   517→  }
+   518→
+   519→  .no-js .menu-panel .nav-link {
+   520→    padding-block: 0.35rem;
+   521→    min-height: 0;
+   522→  }
+   523→
+   524→  .no-js .menu-panel .nav-link + .nav-link {
+   525→    border-top: 0;
+   526→    width: auto;
+   527→  }
+   528→
+   529→  .no-js .menu-panel .nav-status {
+   530→    margin: 0.4rem 0 0.6rem;
+   531→    padding: 0;
+   532→    border-top: 0;
+   533→  }
+   534→}
+   535→
+   536→@keyframes panel-in {
+   537→  from {
+   538→    opacity: 0;
+   539→    transform: translateY(-4px);
+   540→  }
+   541→  to {
+   542→    opacity: 1;
+   543→    transform: none;
+   544→  }
+   545→}
+   546→
+   547→
+   548→/* ==========================================================================
+   549→   07 · HERO
+   550→   ========================================================================== */
+   551→
+   552→.hero {
+   553→  padding-block: clamp(3.5rem, 9vh, 6rem) clamp(1.5rem, 3vh, 2.5rem);
+   554→}
+   555→
+   556→.eyebrow {
+   557→  font-family: var(--mono);
+   558→  font-size: 0.6875rem;
+   559→  font-weight: 500;
+   560→  letter-spacing: 0.14em;
+   561→  text-transform: uppercase;
+   562→  color: var(--ink-soft);
+   563→}
+   564→
+   565→.hero-title {
+   566→  margin-top: 1.75rem;
+   567→  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.625rem);
+   568→  font-weight: 500;
+   569→  letter-spacing: -0.025em;
+   570→  line-height: 1.06;
+   571→  max-width: 16ch;
+   572→}
+   573→
+   574→.hero-title .ital {
+   575→  font-family: var(--serif);
+   576→  font-style: italic;
+   577→  font-weight: 400;
+   578→  font-size: 1.02em;
+   579→  letter-spacing: -0.01em;
+   580→}
+   581→
+   582→.hero-lede {
+   583→  margin-top: 2rem;
+   584→  font-family: var(--serif);
+   585→  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.3125rem);
+   586→  line-height: 1.7;
+   587→  max-width: 56ch;
+   588→  color: var(--ink);
+   589→}
+   590→
+   591→/* spec-sheet metadata strip */
+   592→.meta-strip {
+   593→  margin-top: clamp(2.75rem, 6vh, 4rem);
+   594→  display: grid;
+   595→  grid-template-columns: repeat(4, minmax(0, 1fr));
+   596→  border-block: 1px solid var(--line);
+   597→}
+   598→
+   599→.meta-cell {
+   600→  padding: 1.1rem 1.5rem 1.1rem 0;
+   601→}
+   602→
+   603→.meta-cell + .meta-cell {
+   604→  border-left: 1px solid var(--line);
+   605→  padding-left: 1.5rem;
+   606→}
+   607→
+   608→.meta-cell dt {
+   609→  font-family: var(--mono);
+   610→  font-size: 0.625rem;
+   611→  font-weight: 500;
+   612→  letter-spacing: 0.14em;
+   613→  text-transform: uppercase;
+   614→  color: var(--ink-soft);
+   615→}
+   616→
+   617→.meta-cell dd {
+   618→  margin-top: 0.45rem;
+   619→  font-size: 0.9375rem;
+   620→  font-weight: 500;
+   621→}
+   622→
+   623→@media (max-width: 759.98px) {
+   624→  .meta-strip {
+   625→    grid-template-columns: repeat(2, minmax(0, 1fr));
+   626→  }
+   627→
+   628→  .meta-cell {
+   629→    padding: 0.9rem 0.75rem 0.9rem 0;
+   630→  }
+   631→
+   632→  .meta-cell + .meta-cell {
+   633→    border-left: 0;
+   634→    padding-left: 0;
+   635→  }
+   636→
+   637→  .meta-cell:nth-child(even) {
+   638→    border-left: 1px solid var(--line);
+   639→    padding-left: 1.1rem;
+   640→  }
+   641→
+   642→  .meta-cell:nth-child(n + 3) {
+   643→    border-top: 1px solid var(--line);
+   644→  }
+   645→}
+   646→
+   647→
+   648→/* ==========================================================================
+   649→   08 · SECTION HEADERS — the ledger's running heads
+   650→   ========================================================================== */
+   651→
+   652→.section {
+   653→  padding-bottom: clamp(3.25rem, 6vw, 4.75rem);
+   654→}
+   655→
+   656→.section-head {
+   657→  margin-top: clamp(2.75rem, 5.5vw, 4.25rem);
+   658→  padding-top: 1.1rem;
+   659→  border-top: 2px solid var(--ink);
+   660→  display: flex;
+   661→  align-items: baseline;
+   662→  justify-content: space-between;
+   663→  gap: 1rem;
+   664→  flex-wrap: wrap;
+   665→}
+   666→
+   667→.section-title {
+   668→  font-family: var(--mono);
+   669→  font-size: 0.75rem;
+   670→  font-weight: 500;
+   671→  letter-spacing: 0.14em;
+   672→  text-transform: uppercase;
+   673→}
+   674→
+   675→.section-num {
+   676→  color: var(--accent);
+   677→  margin-right: 0.9rem;
+   678→}
+   679→
+   680→.section-meta {
+   681→  font-family: var(--mono);
+   682→  font-size: 0.625rem;
+   683→  font-weight: 500;
+   684→  letter-spacing: 0.14em;
+   685→  text-transform: uppercase;
+   686→  color: var(--ink-soft);
+   687→}
+   688→
+   689→
+   690→/* ==========================================================================
+   691→   09 · PLATES — project showcases
+   692→   ========================================================================== */
+   693→
+   694→.plate {
+   695→  margin-top: var(--space-plate);
+   696→}
+   697→
+   698→.plate + .plate {
+   699→  margin-top: var(--space-plate);
+   700→  padding-top: var(--space-plate);
+   701→  border-top: 1px solid var(--line);
+   702→}
+   703→
+   704→/* — plate header: index / name / call to action — */
+   705→.plate-head {
+   706→  display: grid;
+   707→  grid-template-columns: auto 1fr auto;
+   708→  align-items: start;
+   709→  gap: 1rem 2rem;
+   710→}
+   711→
+   712→.plate-index {
+   713→  font-family: var(--mono);
+   714→  font-size: clamp(2.5rem, 5vw, 3.75rem);
+   715→  font-weight: 400;
+   716→  line-height: 0.95;
+   717→  color: var(--accent);
+   718→}
+   719→
+   720→.plate-name {
+   721→  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+   722→  font-weight: 600;
+   723→  letter-spacing: -0.02em;
+   724→  line-height: 1.1;
+   725→}
+   726→
+   727→.plate-ar {
+   728→  font-size: 0.62em;
+   729→  font-weight: 400;
+   730→  color: var(--ink-soft);
+   731→  letter-spacing: 0;
+   732→  margin-left: 0.45em;
+   733→  vertical-align: 0.08em;
+   734→}
+   735→
+   736→.plate-tagline {
+   737→  margin-top: 0.6rem;
+   738→  font-family: var(--serif);
+   739→  font-style: italic;
+   740→  font-size: 1.125rem;
+   741→  line-height: 1.55;
+   742→  color: var(--ink-soft);
+   743→  max-width: 52ch;
+   744→}
+   745→
+   746→.plate-cta {
+   747→  margin-top: 0.35rem;
+   748→}
+   749→
+   750→/* — facts strip — */
+   751→.facts {
+   752→  margin-top: 2.25rem;
+   753→  display: grid;
+   754→  grid-template-columns: repeat(4, minmax(0, 1fr));
+   755→  border-block: 1px solid var(--line);
+   756→}
+   757→
+   758→.fact {
+   759→  padding: 0.95rem 1.5rem 0.95rem 0;
+   760→}
+   761→
+   762→.fact + .fact {
+   763→  border-left: 1px solid var(--line);
+   764→  padding-left: 1.5rem;
+   765→}
+   766→
+   767→.fact dt {
+   768→  font-family: var(--mono);
+   769→  font-size: 0.625rem;
+   770→  font-weight: 500;
+   771→  letter-spacing: 0.14em;
+   772→  text-transform: uppercase;
+   773→  color: var(--ink-soft);
+   774→}
+   775→
+   776→.fact dd {
+   777→  margin-top: 0.4rem;
+   778→  font-size: 0.875rem;
+   779→  font-weight: 500;
+   780→}
+   781→
+   782→.fact-link {
+   783→  color: var(--accent);
+   784→  text-decoration: underline;
+   785→  text-decoration-color: transparent;
+   786→  text-underline-offset: 3px;
+   787→  transition: text-decoration-color 0.15s var(--ease);
+   788→}
+   789→
+   790→.fact-link:hover {
+   791→  text-decoration-color: var(--accent);
+   792→}
+   793→
+   794→/* — details band: overview / features / notes — */
+   795→.plate-details {
+   796→  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+   797→  display: grid;
+   798→  grid-template-columns: 1.25fr 1fr 1fr;
+   799→  gap: 2.75rem;
+   800→}
+   801→
+   802→.plate-col + .plate-col {
+   803→  border-left: 1px solid var(--line);
+   804→  padding-left: 2.5rem;
+   805→}
+   806→
+   807→.col-label {
+   808→  font-family: var(--mono);
+   809→  font-size: 0.6875rem;
+   810→  font-weight: 500;
+   811→  letter-spacing: 0.14em;
+   812→  text-transform: uppercase;
+   813→  margin-bottom: 1.25rem;
+   814→}
+   815→
+   816→/* numbered feature list */
+   817→.feature-list {
+   818→  counter-reset: feature;
+   819→}
+   820→
+   821→.feature-list li {
+   822→  counter-increment: feature;
+   823→  display: flex;
+   824→  gap: 0.85rem;
+   825→  padding-block: 0.7rem;
+   826→  font-size: 0.9375rem;
+   827→  line-height: 1.5;
+   828→}
+   829→
+   830→.feature-list li + li {
+   831→  border-top: 1px solid var(--line);
+   832→}
+   833→
+   834→.feature-list li::before {
+   835→  content: counter(feature, decimal-leading-zero);
+   836→  font-family: var(--mono);
+   837→  font-size: 0.6875rem;
+   838→  font-weight: 500;
+   839→  color: var(--accent);
+   840→  min-width: 1.4em;
+   841→  padding-top: 0.18em;
+   842→}
+   843→
+   844→/* — secondary figures: detail + mobile — */
+   845→.plate-duo {
+   846→  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+   847→  display: grid;
+   848→  grid-template-columns: 1.9fr 1fr;
+   849→  gap: 2rem;
+   850→  align-items: start;
+   851→}
+   852→
+   853→/* a phone screenshot is naturally narrow — cap it and centre it in its
+   854→   column so the pair reads as deliberate despite different heights */
+   855→.duo-fig--mobile {
+   856→  display: flex;
+   857→  flex-direction: column;
+   858→  align-items: center;
+   859→}
+   860→
+   861→.duo-fig--mobile img {
+   862→  max-width: 17.5rem;
+   863→}
+   864→
+   865→/* — responsive plate behaviour — */
+   866→@media (max-width: 1023.98px) {
+   867→  .plate-details {
+   868→    grid-template-columns: 1fr 1fr;
+   869→    gap: 2.25rem;
+   870→  }
+   871→
+   872→  .plate-col + .plate-col {
+   873→    border-left: 1px solid var(--line);
+   874→    padding-left: 2rem;
+   875→  }
+   876→
+   877→  .plate-col:nth-child(3) {
+   878→    grid-column: 1 / -1;
+   879→    border-left: 0;
+   880→    padding-left: 0;
+   881→    border-top: 1px solid var(--line);
+   882→    padding-top: 2rem;
+   883→    max-width: 62ch;
+   884→  }
+   885→}
+   886→
+   887→@media (max-width: 759.98px) {
+   888→  .hero {
+   889→    padding-top: 3.25rem;
+   890→  }
+   891→
+   892→  .plate-head {
+   893→    grid-template-columns: 1fr;
+   894→    gap: 1.1rem;
+   895→  }
+   896→
+   897→  .plate-cta {
+   898→    justify-content: center;
+   899→    width: 100%;
+   900→    margin-top: 0.5rem;
+   901→  }
+   902→
+   903→  .facts {
+   904→    grid-template-columns: repeat(2, minmax(0, 1fr));
+   905→  }
+   906→
+   907→  .fact {
+   908→    padding: 0.85rem 0.75rem 0.85rem 0;
+   909→  }
+   910→
+   911→  .fact + .fact {
+   912→    border-left: 0;
+   913→    padding-left: 0;
+   914→  }
+   915→
+   916→  .fact:nth-child(even) {
+   917→    border-left: 1px solid var(--line);
+   918→    padding-left: 1.1rem;
+   919→  }
+   920→
+   921→  .fact:nth-child(n + 3) {
+   922→    border-top: 1px solid var(--line);
+   923→  }
+   924→
+   925→  .plate-details {
+   926→    grid-template-columns: 1fr;
+   927→    gap: 2rem;
+   928→  }
+   929→
+   930→  .plate-col + .plate-col {
+   931→    border-left: 0;
+   932→    padding-left: 0;
+   933→    border-top: 1px solid var(--line);
+   934→    padding-top: 1.75rem;
+   935→  }
+   936→
+   937→  .plate-col:nth-child(3) {
+   938→    grid-column: auto;
+   939→    border-top: 1px solid var(--line);
+   940→    padding-top: 1.75rem;
+   941→    max-width: none;
+   942→  }
+   943→
+   944→  .plate-duo {
+   945→    grid-template-columns: 1fr;
+   946→    gap: 2.25rem;
+   947→  }
+   948→}
+   949→
+   950→
+   951→/* ==========================================================================
+   952→   10 · FIGURES & BROWSER FRAMES
+   953→   ========================================================================== */
+   954→
+   955→figcaption {
+   956→  margin-top: 0.875rem;
+   957→  font-family: var(--mono);
+   958→  font-size: 0.625rem;
+   959→  font-weight: 400;
+   960→  letter-spacing: 0.1em;
+   961→  text-transform: uppercase;
+   962→  color: var(--ink-soft);
+   963→}
+   964→
+   965→.fig-num {
+   966→  color: var(--ink);
+   967→  font-weight: 500;
+   968→}
+   969→
+   970→/* a deliberately flat "browser" frame: real product, real URL */
+   971→.frame {
+   972→  border: 1px solid var(--line);
+   973→  background: var(--paper-raised);
+   974→}
+   975→
+   976→.frame-bar {
+   977→  display: flex;
+   978→  align-items: center;
+   979→  gap: 1rem;
+   980→  padding: 0.65rem 1rem;
+   981→  border-bottom: 1px solid var(--line);
+   982→}
+   983→
+   984→.frame-dots {
+   985→  display: inline-flex;
+   986→  gap: 0.4rem;
+   987→}
+   988→
+   989→.frame-dots i {
+   990→  width: 8px;
+   991→  height: 8px;
+   992→  border-radius: 50%;
+   993→  border: 1px solid var(--line);
+   994→}
+   995→
+   996→.frame-url {
+   997→  flex: 1;
+   998→  min-width: 0;
+   999→  font-family: var(--mono);
+  1000→  font-size: 0.6875rem;
+  1001→  letter-spacing: 0.02em;
+  1002→  color: var(--ink-soft);
+  1003→  white-space: nowrap;
+  1004→  overflow: hidden;
+  1005→  text-overflow: ellipsis;
+  1006→}
+  1007→
+  1008→.frame-live {
+  1009→  font-family: var(--mono);
+  1010→  font-size: 0.5625rem;
+  1011→  font-weight: 500;
+  1012→  letter-spacing: 0.16em;
+  1013→  text-transform: uppercase;
+  1014→  color: var(--accent);
+  1015→}
+  1016→
+  1017→.frame img {
+  1018→  width: 100%;
+  1019→  height: auto;
+  1020→}
+  1021→
+  1022→/* secondary figures sit on a hairline, no chrome */
+  1023→.duo-fig img {
+  1024→  border: 1px solid var(--line);
+  1025→}
+  1026→
+  1027→
+  1028→/* ==========================================================================
+  1029→   11 · ABOUT & WORKFLOW
+  1030→   ========================================================================== */
+  1031→
+  1032→.about-grid,
+  1033→.contact-grid {
+  1034→  margin-top: clamp(2.75rem, 6vw, 4rem);
+  1035→  display: grid;
+  1036→  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  1037→  gap: 2.5rem 4rem;
+  1038→  align-items: start;
+  1039→}
+  1040→
+  1041→.about-title,
+  1042→.contact-title {
+  1043→  font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3rem);
+  1044→  font-weight: 500;
+  1045→  letter-spacing: -0.02em;
+  1046→  line-height: 1.12;
+  1047→  max-width: 16ch;
+  1048→}
+  1049→
+  1050→.about-copy .serif,
+  1051→.contact-copy .serif {
+  1052→  max-width: 58ch;
+  1053→}
+  1054→
+  1055→/* six-step workflow strip */
+  1056→.workflow {
+  1057→  margin-top: clamp(3rem, 6vw, 4.5rem);
+  1058→  display: grid;
+  1059→  grid-template-columns: repeat(6, minmax(0, 1fr));
+  1060→  gap: 2rem 1.75rem;
+  1061→}
+  1062→
+  1063→.step {
+  1064→  border-top: 2px solid var(--ink);
+  1065→  padding-top: 1rem;
+  1066→}
+  1067→
+  1068→.step-num {
+  1069→  font-family: var(--mono);
+  1070→  font-size: 0.6875rem;
+  1071→  font-weight: 500;
+  1072→  letter-spacing: 0.1em;
+  1073→  color: var(--accent);
+  1074→}
+  1075→
+  1076→.step-name {
+  1077→  margin-top: 0.65rem;
+  1078→  font-size: 1.0625rem;
+  1079→  font-weight: 600;
+  1080→  letter-spacing: -0.01em;
+  1081→}
+  1082→
+  1083→.step-note {
+  1084→  margin-top: 0.5rem;
+  1085→  font-size: 0.875rem;
+  1086→  line-height: 1.55;
+  1087→  color: var(--ink-soft);
+  1088→}
+  1089→
+  1090→@media (max-width: 1023.98px) {
+  1091→  .workflow {
+  1092→    grid-template-columns: repeat(3, minmax(0, 1fr));
+  1093→  }
+  1094→}
+  1095→
+  1096→@media (max-width: 759.98px) {
+  1097→  .about-grid,
+  1098→  .contact-grid {
+  1099→    grid-template-columns: 1fr;
+  1100→    gap: 2rem;
+  1101→  }
+  1102→
+  1103→  .workflow {
+  1104→    grid-template-columns: repeat(2, minmax(0, 1fr));
+  1105→    gap: 1.75rem 1.25rem;
+  1106→  }
+  1107→}
+  1108→
+  1109→@media (max-width: 419.98px) {
+  1110→  .workflow {
+  1111→    grid-template-columns: 1fr;
+  1112→  }
+  1113→}
+  1114→
+  1115→
+  1116→/* ==========================================================================
+  1117→   12 · CONTACT
+  1118→   ========================================================================== */
+  1119→
+  1120→.contact-email {
+  1121→  margin-top: 2rem;
+  1122→}
+  1123→
+  1124→.email-link {
+  1125→  font-family: var(--sans);
+  1126→  font-size: clamp(1.2rem, 0.9rem + 1.4vw, 1.75rem);
+  1127→  font-weight: 500;
+  1128→  letter-spacing: -0.01em;
+  1129→  text-decoration: underline;
+  1130→  text-decoration-thickness: 1px;
+  1131→  text-decoration-color: var(--line);
+  1132→  text-underline-offset: 5px;
+  1133→  overflow-wrap: anywhere;
+  1134→  transition: color 0.15s var(--ease), text-decoration-color 0.15s var(--ease);
+  1135→}
+  1136→
+  1137→.email-link:hover {
+  1138→  color: var(--accent);
+  1139→  text-decoration-color: var(--accent);
+  1140→}
+  1141→
+  1142→.contact-actions {
+  1143→  margin-top: 2rem;
+  1144→  display: flex;
+  1145→  align-items: center;
+  1146→  flex-wrap: wrap;
+  1147→  gap: 1rem;
+  1148→}
+  1149→
+  1150→.copy-status {
+  1151→  font-family: var(--mono);
+  1152→  font-size: 0.625rem;
+  1153→  font-weight: 500;
+  1154→  letter-spacing: 0.12em;
+  1155→  text-transform: uppercase;
+  1156→  color: var(--accent);
+  1157→}
+  1158→
+  1159→
+  1160→/* ==========================================================================
+  1161→   13 · FOOTER
+  1162→   ========================================================================== */
+  1163→
+  1164→.site-footer {
+  1165→  border-top: 3px double var(--line);
+  1166→  padding-block: clamp(2.25rem, 4.5vw, 3.25rem) 1.75rem;
+  1167→}
+  1168→
+  1169→.footer-grid {
+  1170→  display: flex;
+  1171→  align-items: baseline;
+  1172→  justify-content: space-between;
+  1173→  flex-wrap: wrap;
+  1174→  gap: 1.25rem 2rem;
+  1175→}
+  1176→
+  1177→.footer-name {
+  1178→  font-family: var(--mono);
+  1179→  font-size: 0.8125rem;
+  1180→  font-weight: 500;
+  1181→  letter-spacing: 0.08em;
+  1182→  text-transform: uppercase;
+  1183→}
+  1184→
+  1185→.footer-meta {
+  1186→  margin-top: 0.5rem;
+  1187→  font-family: var(--mono);
+  1188→  font-size: 0.625rem;
+  1189→  font-weight: 400;
+  1190→  letter-spacing: 0.12em;
+  1191→  text-transform: uppercase;
+  1192→  color: var(--ink-soft);
+  1193→}
+  1194→
+  1195→.footer-side {
+  1196→  display: flex;
+  1197→  align-items: baseline;
+  1198→  gap: 0;
+  1199→}
+  1200→
+  1201→.to-top {
+  1202→  margin-right: 2rem;
+  1203→  font-family: var(--mono);
+  1204→  font-size: 0.625rem;
+  1205→  font-weight: 500;
+  1206→  letter-spacing: 0.12em;
+  1207→  text-transform: uppercase;
+  1208→  text-decoration: none;
+  1209→  padding-block: 0.8rem;
+  1210→  transition: color 0.15s var(--ease);
+  1211→}
+  1212→
+  1213→.to-top:hover {
+  1214→  color: var(--accent);
+  1215→}
+  1216→
+  1217→.footer-year {
+  1218→  border-left: 1px solid var(--line);
+  1219→  padding-left: 2rem;
+  1220→}
+  1221→
+  1222→.colophon-rule {
+  1223→  margin-top: 2rem;
+  1224→  padding-top: 1.4rem;
+  1225→  border-top: 1px solid var(--line);
+  1226→}
+  1227→
+  1228→.colophon {
+  1229→  font-family: var(--serif);
+  1230→  font-style: italic;
+  1231→  font-size: 0.9375rem;
+  1232→  line-height: 1.6;
+  1233→  color: var(--ink-soft);
+  1234→  max-width: 72ch;
+  1235→}
+  1236→
+  1237→
+  1238→/* ==========================================================================
+  1239→   14 · MOTION
+  1240→   -------------------------------------------------------------------------
+  1241→   · Page-load intro is pure CSS, guarded by prefers-reduced-motion,
+  1242→     and runs identically with or without JavaScript.
+  1243→   · Reveal-on-scroll only activates when JS adds .reveal-ready to <html>;
+  1244→     without JS every element stays visible.
+  1245→   ========================================================================== */
+  1246→
+  1247→@media (prefers-reduced-motion: no-preference) {
+  1248→  .hero > .container > * {
+  1249→    animation: rise-in 0.55s var(--ease) backwards;
+  1250→  }
+  1251→
+  1252→  .hero .eyebrow    { animation-delay: 0.05s; }
+  1253→  .hero .hero-title { animation-delay: 0.12s; }
+  1254→  .hero .hero-lede  { animation-delay: 0.2s; }
+  1255→  .hero .meta-strip { animation-delay: 0.3s; }
+  1256→}
+  1257→
+  1258→@keyframes rise-in {
+  1259→  from {
+  1260→    opacity: 0;
+  1261→    transform: translateY(10px);
+  1262→  }
+  1263→  to {
+  1264→    opacity: 1;
+  1265→    transform: none;
+  1266→  }
+  1267→}
+  1268→
+  1269→.js.reveal-ready .reveal {
+  1270→  opacity: 0;
+  1271→  transform: translateY(14px);
+  1272→}
+  1273→
+  1274→.js.reveal-ready .reveal.is-visible {
+  1275→  opacity: 1;
+  1276→  transform: none;
+  1277→  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  1278→}
+  1279→
+  1280→@media (prefers-reduced-motion: reduce) {
+  1281→  .js.reveal-ready .reveal,
+  1282→  .js.reveal-ready .reveal.is-visible {
+  1283→    opacity: 1;
+  1284→    transform: none;
+  1285→    transition: none;
+  1286→  }
+  1287→
+  1288→  .js .menu-panel.is-open {
+  1289→    animation: none;
+  1290→  }
+  1291→}
+  1292→
+  1293→
+  1294→/* ==========================================================================
+  1295→   15 · PRINT
+  1296→   ========================================================================== */
+  1297→
+  1298→@media print {
+  1299→  .site-header,
+  1300→  .skip-link,
+  1301→  .btn,
+  1302→  .to-top,
+  1303→  .menu-toggle {
+  1304→    display: none !important;
+  1305→  }
+  1306→
+  1307→  body {
+  1308→    background: #fff;
+  1309→    color: #000;
+  1310→  }
+  1311→
+  1312→  .section-head,
+  1313→  .facts,
+  1314→  .meta-strip {
+  1315→    border-color: #000;
+  1316→  }
+  1317→
+  1318→  img {
+  1319→    max-width: 50%;
+  1320→  }
+  1321→}
+  1322→
