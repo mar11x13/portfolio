@@ -1187,7 +1187,8 @@ figcaption {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  padding-block: 0.8rem;
+  /* generous vertical padding keeps the tap area >= 44px on touch screens */
+  padding-block: 1.1rem;
   transition: color 0.15s var(--ease);
 }
 

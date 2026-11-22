@@ -25,11 +25,14 @@
 
   var toggle = document.querySelector(".menu-toggle");
   var panel = document.getElementById("menu-panel");
+  var toggleText = toggle ? toggle.querySelector(".menu-toggle-text") : null;
 
   function setMenu(open) {
     if (!toggle || !panel) return;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     panel.classList.toggle("is-open", open);
+    /* the icon already rotates + → ×; the label states the action too */
+    if (toggleText) toggleText.textContent = open ? "Close" : "Menu";
   }
 
   function menuIsOpen() {
