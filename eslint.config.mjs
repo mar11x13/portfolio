@@ -44,7 +44,9 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "no-useless-escape": "off",
   },
 }, {
-  ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "examples/**", "skills"]
+  ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "examples/**", "skills",
+    // OpenNext / Wrangler generated files
+    "cloudflare-env.d.ts", "worker-configuration.d.ts", ".open-next/**", ".wrangler/**"]
 }];
 
 export default eslintConfig;
